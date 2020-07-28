@@ -28,7 +28,7 @@
 Name:		resource-agents-sap
 Summary:	SAP cluster resource agents
 Version:	4.1.1
-Release:	28%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}
+Release:	30%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}
 License:	GPLv2+
 URL:		https://github.com/ClusterLabs/resource-agents
 %if 0%{?fedora} || 0%{?centos_version} || 0%{?rhel}
@@ -38,6 +38,10 @@ Group:		Productivity/Clustering/HA
 %endif
 Source0:	%{upstream_prefix}-%{upstream_version}.tar.gz
 Source1:	%{sap_script_prefix}-%{sap_script_hash}.tar.gz
+Patch0: 	bz1751949-1-SAPInstance-add-reload-action.patch
+Patch1: 	bz1751949-2-SAPInstance-improve-profile-detection.patch
+Patch2: 	bz1751949-3-SAPInstance-metadata-improvements.patch
+Patch3: 	bz1817439-use-safe-temp-file-location.patch
 
 BuildArch:	noarch
 
@@ -59,7 +63,11 @@ SAP instances to be managed in a cluster environment.
 
 %prep
 %setup -q -n %{upstream_prefix}-%{upstream_version}
-%setup -T -D -a 1 -n %{upstream_prefix}-%{upstream_version}
+%setup -q -T -D -a 1 -n %{upstream_prefix}-%{upstream_version}
+%patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
 
 %build
 if [ ! -f configure ]; then
@@ -124,6 +132,16 @@ rm -rf %{buildroot}
 %exclude /usr/src
 
 %changelog
+* Fri Apr 17 2020 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.1.1-30
+- use safe temp file location
+
+  Resolves: rhbz#1817439
+
+* Thu Jan 23 2020 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.1.1-29
+- SAPInstance: add reload-action
+
+  Resolves: rhbz#1751949
+
 * Tue Jun 18 2019 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.1.1-28
 - Initial build as separate package
 
