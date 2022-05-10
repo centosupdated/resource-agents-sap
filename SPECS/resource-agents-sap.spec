@@ -28,7 +28,7 @@
 Name:		resource-agents-sap
 Summary:	SAP cluster resource agents
 Version:	4.1.1
-Release:	30%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}.1
+Release:	31%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}
 License:	GPLv2+
 URL:		https://github.com/ClusterLabs/resource-agents
 %if 0%{?fedora} || 0%{?centos_version} || 0%{?rhel}
@@ -42,8 +42,8 @@ Patch0: 	bz1751949-1-SAPInstance-add-reload-action.patch
 Patch1: 	bz1751949-2-SAPInstance-improve-profile-detection.patch
 Patch2: 	bz1751949-3-SAPInstance-metadata-improvements.patch
 Patch3: 	bz1817439-use-safe-temp-file-location.patch
-Patch4: 	bz2024186-SAPInstance-1-add-systemd-support.patch
-Patch5: 	bz2024186-SAPInstance-2-fix-systemd-issue.patch
+Patch4: 	bz2024140-SAPInstance-1-add-systemd-support.patch
+Patch5: 	bz2024140-SAPInstance-2-fix-systemd-issue.patch
 
 BuildArch:	noarch
 
@@ -136,10 +136,10 @@ rm -rf %{buildroot}
 %exclude /usr/src
 
 %changelog
-* Thu Nov 18 2021 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.1.1-30.1
+* Thu Nov 18 2021 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.1.1-31
 - SAPInstance: add systemd support
 
-  Resolves: rhbz#2024186
+  Resolves: rhbz#2024140
 
 * Fri Apr 17 2020 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.1.1-30
 - use safe temp file location
