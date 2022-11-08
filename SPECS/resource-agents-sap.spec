@@ -28,7 +28,7 @@
 Name:		resource-agents-sap
 Summary:	SAP cluster resource agents
 Version:	4.1.1
-Release:	31%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}.1
+Release:	32%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}
 License:	GPLv2+
 URL:		https://github.com/ClusterLabs/resource-agents
 %if 0%{?fedora} || 0%{?centos_version} || 0%{?rhel}
@@ -44,7 +44,7 @@ Patch2: 	bz1751949-3-SAPInstance-metadata-improvements.patch
 Patch3: 	bz1817439-use-safe-temp-file-location.patch
 Patch4: 	bz2024140-SAPInstance-1-add-systemd-support.patch
 Patch5: 	bz2024140-SAPInstance-2-fix-systemd-issue.patch
-Patch6: 	bz2098171-SAPDatabase-SAPInstance-set-correct-agent-ocf-version.patch
+Patch6: 	bz1937026-SAPDatabase-SAPInstance-set-correct-agent-ocf-version.patch
 
 BuildArch:	noarch
 
@@ -138,10 +138,10 @@ rm -rf %{buildroot}
 %exclude /usr/src
 
 %changelog
-* Fri Jun 17 2022 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.1.1-31.1
+* Fri Jun 17 2022 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.1.1-32
 - SAPDatabase/SAPInstance: set correct agent and OCF version in metadata
 
-  Resolves: rhbz#2098171
+  Resolves: rhbz#1937026
 
 * Thu Nov 18 2021 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.1.1-31
 - SAPInstance: add systemd support
