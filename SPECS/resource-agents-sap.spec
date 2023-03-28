@@ -48,11 +48,12 @@
 Name:		resource-agents-sap
 Summary:	SAP cluster resource agents
 Version:	4.10.0
-Release:	2%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}
+Release:	3%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}
 License:	GPLv2+
 URL:		https://github.com/ClusterLabs/resource-agents
 Source0:	%{upstream_prefix}-%{upstream_version}.tar.gz
 Source1:	%{sap_script_prefix}-%{sap_script_hash}.tar.gz
+Patch0:   bz2151293-SAPInstance-improve-killsap-logic.patch
 
 BuildArch:	noarch
 
@@ -93,6 +94,7 @@ SAP instances to be managed in a cluster environment.
 %prep
 %setup -q -n %{upstream_prefix}-%{upstream_version}
 %setup -q -T -D -a 1 -n %{upstream_prefix}-%{upstream_version}
+%patch0 -p1
 
 %build
 if [ ! -f configure ]; then
@@ -176,6 +178,11 @@ rm -rf %{buildroot}/usr/share/doc/resource-agents
 %exclude /usr/src
 
 %changelog
+* Wed Dec 07 2022 Janine Fuchs <jfuchs@redhat.com> - 4.10.0-3
+- SAPInstance: be more resilient against broken kill.sap files
+
+  Resolves: rhbz#2151293
+
 * Mon Nov 22 2021 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.10.0-2
 - Rebase to resource-agents 4.10.0 upstream release.
 
