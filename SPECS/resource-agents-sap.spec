@@ -28,7 +28,7 @@
 Name:		resource-agents-sap
 Summary:	SAP cluster resource agents
 Version:	4.1.1
-Release:	32%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}
+Release:	34%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}
 License:	GPLv2+
 URL:		https://github.com/ClusterLabs/resource-agents
 %if 0%{?fedora} || 0%{?centos_version} || 0%{?rhel}
@@ -45,6 +45,7 @@ Patch3: 	bz1817439-use-safe-temp-file-location.patch
 Patch4: 	bz2024140-SAPInstance-1-add-systemd-support.patch
 Patch5: 	bz2024140-SAPInstance-2-fix-systemd-issue.patch
 Patch6: 	bz1937026-SAPDatabase-SAPInstance-set-correct-agent-ocf-version.patch
+Patch7:   bz2151296-SAPInstance-improve-killsap-logic.patch
 
 BuildArch:	noarch
 
@@ -74,6 +75,7 @@ SAP instances to be managed in a cluster environment.
 %patch4 -p1
 %patch5 -p1
 %patch6 -p1
+%patch7 -p1
 
 %build
 if [ ! -f configure ]; then
@@ -121,16 +123,16 @@ rm -rf %{buildroot}
 
 %files
 %defattr(-,root,root)
-/usr/lib/ocf/resource.d/heartbeat/SAP*
-/usr/lib/ocf/lib/heartbeat/sap*
+%{_usr}/lib/ocf/resource.d/heartbeat/SAP*
+%{_usr}/lib/ocf/lib/heartbeat/sap*
 %{_mandir}/man7/*SAP*
 %{_sbindir}/sap_redhat_cluster_connector
 
 %exclude /etc
 %exclude /usr/include
-%exclude /usr/lib/debug
-%exclude /usr/lib/systemd
-%exclude /usr/lib/tmpfiles.d
+%exclude %{_usr}/lib/debug
+%exclude %{_usr}/lib/systemd
+%exclude %{_usr}/lib/tmpfiles.d
 %exclude /usr/libexec/heartbeat
 %exclude /usr/sbin/ldirectord
 %exclude /usr/sbin/ocf*
@@ -138,6 +140,11 @@ rm -rf %{buildroot}
 %exclude /usr/src
 
 %changelog
+* Wed Dec 07 2022 Janine Fuchs <jfuchs@redhat.com> - 4.1.1-34
+- SAPInstance: be more resilient against broken kill.sap files
+
+  Resolves: rhbz#2151296
+
 * Fri Jun 17 2022 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.1.1-32
 - SAPDatabase/SAPInstance: set correct agent and OCF version in metadata
 
